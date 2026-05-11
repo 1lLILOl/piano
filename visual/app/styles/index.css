@@ -1,0 +1,68 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.title{
+    text-align: center;
+    font-size: 5dvw;
+}
+
+.piano{
+    display: flex;
+    width: 80%;
+    height: 55dvh;
+    margin: 15dvh auto;
+    padding: 2%;
+
+}
+
+.piano.enable {
+        background: #77B4FF;
+}
+
+.pianoKey{
+    flex: 1;
+    height: 100%;
+    margin: 0 0.5dvw;
+
+    filter: brightness(1);
+    box-shadow: 0 6px 0 #999;
+
+}
+
+.keyPreset.white{
+    background: #E5E7F5; 
+}
+.keyPreset.black{
+    background: #162431; 
+}
+
+@keyframes keyDown {
+  0% {
+    transform: translateY(0);
+    filter: brightness(1);
+    box-shadow: 0 6px 0 #999;
+  }
+
+  100% {
+    transform: translateY(4px);
+    filter: brightness(0.85);
+    box-shadow: 0 2px 0 #777;
+  }
+}
+
+@keyframes keyUp {
+  0% {
+    transform: translateY(4px);
+    filter: brightness(0.85);
+    box-shadow: 0 2px 0 #777;
+  }
+
+  100% {
+    transform: translateY(0);
+    filter: brightness(1);
+    box-shadow: 0 6px 0 #999;
+  }
+}

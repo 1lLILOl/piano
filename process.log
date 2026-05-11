@@ -1,0 +1,6 @@
+
+> server@1.0.0 start
+> electron . --no-sandbox
+
+arning: Failed to set thread to high priority
+fluidsynth: warning: Failed to set thread to high priority
