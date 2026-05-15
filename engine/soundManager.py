@@ -17,6 +17,7 @@
 
 import fluidsynth;
 
+
 fs = fluidsynth.Synth(gain=2.0);
 fs.start(driver="pulseaudio");
 

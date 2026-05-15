@@ -32,6 +32,7 @@ def receiveLoop(eventToFunc):
                 data = payload["Data"];
 
                 try:
+                    print(eventName)
                     eventToFunc[eventName](data);
                 except Exception as e:
                     print("Erro no handler:", e);

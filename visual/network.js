@@ -2,7 +2,7 @@ const net = require("net");
 
 const client = net.createConnection({ host: "127.0.0.1", port: 5000 });
 
-
+console.log("meu cleint é", client)
 
 function send(data) {
 

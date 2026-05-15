@@ -6,7 +6,7 @@ let win;
 
 function createWindow(data) {
     
-    const win = new BrowserWindow({
+    win = new BrowserWindow({
         width: data.width,
         height: data.height,
 
@@ -25,7 +25,7 @@ function startGui(data) {
     
     app.whenReady().then(() => {
         
-        win = createWindow({
+        createWindow({
             width: 800,
             height: 600
         });

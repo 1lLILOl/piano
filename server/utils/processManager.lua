@@ -3,9 +3,14 @@ local process = {
     processId = {},
 }
 
-function process:startProcess(params)
+function process:startProcess(params, logFile)
     
-    local handle = io.popen(params .. " > process.log 2>&1 & echo $!");
+    logFile = logFile or "process.log"
+
+    local handle = io.popen(
+        params .. " > " .. logFile .. " 2>&1 & echo $!"
+    )
+
     -- local handle = io.popen(params .. " > /dev/null 2>&1 & echo $!");
     if not handle then return end;
 

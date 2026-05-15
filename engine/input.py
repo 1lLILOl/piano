@@ -16,7 +16,7 @@ def stringify(key):
 
 
 def start(keys, pressKey):
-
+    
     def on_press(key: str):
         
         k = stringify(key);

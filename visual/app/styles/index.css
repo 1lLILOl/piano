@@ -1,42 +1,43 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 .title{
-    text-align: center;
-    font-size: 5dvw;
+  text-align: center;
+  font-size: 5dvw;
 }
 
 .piano{
-    display: flex;
-    width: 80%;
-    height: 55dvh;
-    margin: 15dvh auto;
-    padding: 2%;
+  display: none;
+  width: 80%;
+  height: 55dvh;
+  margin: 5% auto;
+  padding: 2%;
 
 }
 
 .piano.enable {
-        background: #77B4FF;
+  background: #77B4FF;
+  display: flex;
 }
 
 .pianoKey{
-    flex: 1;
-    height: 100%;
-    margin: 0 0.5dvw;
+  flex: 1;
+  height: 100%;
+  margin: 0 0.5dvw;
 
-    filter: brightness(1);
-    box-shadow: 0 6px 0 #999;
+  filter: brightness(1);
+  box-shadow: 0 6px 0 #999;
 
 }
 
 .keyPreset.white{
-    background: #E5E7F5; 
+  background: #E5E7F5; 
 }
 .keyPreset.black{
-    background: #162431; 
+  background: #162431; 
 }
 
 @keyframes keyDown {

@@ -1,0 +1,11 @@
+rock_manifest = {
+   doc = {
+      ["LICENSE.txt"] = "3b83ef96387f14655fc854ddc3c6bd57",
+      ["README.md"] = "464825ff9cc48d4f6647e6970c3570c9",
+      ["docs.md"] = "bc61290554ee6aba79fa69617fb10a7d"
+   },
+   lib = {
+      ["luv.so"] = "f4054ee310aa1ea876ba21c30329a1b8"
+   },
+   ["luv-1.52.1-0.rockspec"] = "bfedb1e1c52293619483a36bd8fc0f4e"
+}

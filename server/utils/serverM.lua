@@ -30,6 +30,7 @@ end)
 events:Connect("FireAllClients", function(data)
     
     for _, client in pairs(M.clients) do
+        
         client:write(cjson.encode(data) .. "\n");
     end
 end)
