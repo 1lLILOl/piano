@@ -1,3 +1,19 @@
+
+
+function getKey(value) {
+
+    keysEl = document.querySelectorAll(".pianoKey");
+
+    for (keyEl of keysEl) {
+        
+        if (keyEl.dataset.value != value) continue;
+
+        return keyEl;
+    }
+}
+
+const blackKeys = [1, 3, 6, 8, 10];
+
 function createPiano(parent, keys) {
 
     // keys = Object.values(keys);
@@ -15,7 +31,19 @@ function createPiano(parent, keys) {
 
     parent.appendChild(piano);
 
-    const blackKeys = [1, 3, 6, 8, 10];
+    const pianoRect = piano.getBoundingClientRect();
+
+    let whiteIndex = 0;
+    let whiteAmount = 0;
+
+    for (const key of keys) {
+
+        const note = key % 12;
+
+        if (blackKeys.includes(note)) continue;
+
+        whiteAmount ++;
+    }
     
     for (const key of keys) {
         
@@ -24,10 +52,27 @@ function createPiano(parent, keys) {
         keyEl.classList.add("pianoKey");
         piano.appendChild(keyEl);
 
-        if (blackKeys.includes(key)) {
+        const note = key % 12;
+
+        if (blackKeys.includes(note)) {
+
             keyEl.classList.add("black");
+
+            const whiteWidthPercent = 100 / whiteAmount;
+            const blackWidthPercent = whiteWidthPercent * 0.66;
+
+            keyEl.style.width = blackWidthPercent + "%";
+
+            keyEl.style.left =
+                (
+                    whiteIndex * whiteWidthPercent
+                    - blackWidthPercent / 2
+                ) + "%";
+
+
         } else {
             keyEl.classList.add("white");
+            whiteIndex ++;
         }
     }
 
@@ -44,14 +89,9 @@ ipcRenderer.on('keys', (event, keys) => {
 function pressKey(data) {
 
     let value = data.Value;
-    keysEl = document.querySelectorAll(".pianoKey");
-
-    for (keyEl of keysEl) {
-        console.log(keyEl, keyEl.dataset.value)
-        if (keyEl.dataset.value != value) continue;
-
-        keyEl.style.animation = data.AnimationName + " 0.2s ease forwards";
-    }
+   
+    const key = getKey(value);
+    key.style.animation = data.AnimationName + " 0.2s ease forwards";
 
 }
 

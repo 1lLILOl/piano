@@ -10,9 +10,11 @@
 }
 
 .piano{
+  aspect-ratio: 1 / 4;
+  position: relative;
   display: none;
-  width: 80%;
-  height: 55dvh;
+  width: 80dvw;
+  height: 35dvw;
   margin: 5% auto;
   padding: 2%;
 
@@ -24,20 +26,26 @@
 }
 
 .pianoKey{
-  flex: 1;
   height: 100%;
-  margin: 0 0.5dvw;
+  /* margin: 0 0.5dvw; */
 
   filter: brightness(1);
   box-shadow: 0 6px 0 #999;
+  border: 1px solid #000;
 
 }
 
-.keyPreset.white{
+.pianoKey.white{
+  flex: 1;
   background: #E5E7F5; 
 }
-.keyPreset.black{
-  background: #162431; 
+.pianoKey.black{
+  flex: none;
+  position: absolute;
+  height: 60%;
+  z-index: 2;
+  background: #162431;
+  width: 10%; 
 }
 
 @keyframes keyDown {
